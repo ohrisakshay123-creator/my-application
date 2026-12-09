@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#12231e" />
+  <meta name="description" content="A desktop and mobile workspace for planning Hindi wildlife documentaries." />
+  <title>Vanlore Wildlife Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" data-view="dashboard" aria-label="Vanlore home"><span class="brand-mark">V</span><span class="brand-copy"><strong>vanlore</strong><small>WILDLIFE STUDIO</small></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard" aria-label="Overview" title="Overview"><span class="nav-icon">▦</span>Overview</button>
+        <button class="nav-item" data-view="topics" aria-label="Documentaries" title="Documentaries"><span class="nav-icon">◈</span>Documentaries <span class="nav-count" id="topic-count">0</span></button>
+        <div class="nav-divider"></div>
+        <div class="nav-caption">PRODUCTION</div>
+        <button class="nav-item" data-view="research" aria-label="Research and sources" title="Research & sources"><span class="nav-icon">⌕</span>Research & sources</button>
+        <button class="nav-item" data-view="script" aria-label="Hindi script" title="Hindi script"><span class="nav-icon">▤</span>Hindi script</button>
+        <button class="nav-item" data-view="scenes" aria-label="Scene planner" title="Scene planner"><span class="nav-icon">▧</span>Scene planner</button>
+        <button class="nav-item" data-view="assets" aria-label="Media library" title="Media library"><span class="nav-icon">▱</span>Media library</button>
+        <div class="nav-divider"></div>
+        <div class="nav-caption">FINISHING</div>
+        <button class="nav-item" data-view="narration" aria-label="Narration" title="Narration"><span class="nav-icon">◖</span>Narration</button>
+        <button class="nav-item" data-view="assembly" aria-label="Video assembly" title="Video assembly"><span class="nav-icon">▶</span>Video assembly</button>
+        <button class="nav-item" data-view="seo" aria-label="YouTube and SEO" title="YouTube & SEO"><span class="nav-icon">↗</span>YouTube & SEO</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="storage-card"><div class="storage-icon">◫</div><div><strong>Your studio</strong><p>Projects stay in this browser.</p></div><span class="online-dot"></span></div><div class="profile-wrap"><div class="profile-menu" id="profile-menu" hidden><button data-view="topics">Open documentaries</button><button data-action="export-projects">Export all projects</button><button data-action="help">Help & getting started</button></div><button class="profile" data-action="toggle-profile" aria-expanded="false"><span class="avatar">V</span><span><strong>Vanlore Studio</strong><small>Local workspace</small></span><span class="more">···</span></button></div></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div class="topbar-start"><button class="mobile-nav-toggle" data-action="toggle-nav" aria-label="Open navigation" aria-expanded="false">☰</button><div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="crumb">Overview</strong></div></div><div class="top-actions"><span class="saved-state"><i></i>All changes saved</span><button class="icon-button" data-action="shortcuts" title="Keyboard shortcuts" aria-label="Keyboard shortcuts">⌘</button><button class="help-button" data-action="help">Help center <span>↗</span></button></div></header>
+      <div class="content" id="content"></div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <dialog id="project-dialog" class="modal"><form method="dialog" id="project-form"><div class="modal-head"><div><span class="eyebrow">NEW DOCUMENTARY</span><h2>Start a new story</h2></div><button class="close-modal" value="cancel" aria-label="Close">×</button></div><label>Working title<input name="title" required placeholder="e.g. The quiet kingdom of Kanha" /></label><div class="form-row"><label>Species or subject<input name="species" placeholder="Bengal tiger" /></label><label>Habitat / region<input name="region" placeholder="Kanha, Madhya Pradesh" /></label></div><label>Story angle<textarea name="angle" rows="3" placeholder="What makes this story worth telling?"></textarea></label><div class="modal-actions"><button class="button secondary" value="cancel">Cancel</button><button class="button primary" value="default">Create documentary <span>→</span></button></div></form></dialog>
+  <dialog id="edit-project-dialog" class="modal"><form method="dialog" id="edit-project-form"><div class="modal-head"><div><span class="eyebrow">DOCUMENTARY DETAILS</span><h2>Edit your story</h2></div><button class="close-modal" value="cancel" aria-label="Close">×</button></div><label>Working title<input name="title" id="edit-title" required /></label><div class="form-row"><label>Species or subject<input name="species" id="edit-species" /></label><label>Habitat / region<input name="region" id="edit-region" /></label></div><label>Story angle<textarea name="angle" id="edit-angle" rows="3"></textarea></label><label>Production stage<select name="status" id="edit-status"><option>Research</option><option>Scripting</option><option>Editing</option><option>Published</option></select></label><div class="modal-actions"><button class="button secondary" value="cancel">Cancel</button><button class="button primary" value="default">Save changes <span>→</span></button></div></form></dialog>
+  <dialog id="help-dialog" class="modal help-modal"><form method="dialog"><div class="modal-head"><div><span class="eyebrow">VANLORE WILDLIFE STUDIO</span><h2 id="help-title">Getting started</h2></div><button class="close-modal" value="cancel" aria-label="Close">×</button></div><div class="help-content" id="help-content"></div><div class="modal-actions"><button class="button primary" value="cancel">Got it</button></div></form></dialog>
+  <button class="sidebar-scrim" data-action="close-nav" aria-label="Close navigation" tabindex="-1"></button>
+  <script src="app.js"></script>
+</body>
+</html>
